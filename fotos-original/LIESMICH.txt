@@ -1,0 +1,10 @@
+Hier kommen die ORIGINAL-Fotos hinein (JPG oder PNG, gern direkt vom Handy).
+
+Beim Bauen (npm run build / npm run dev / GitHub-Workflow) werden sie automatisch
+verkleinert (max. 1600 px), als WebP gespeichert und nach public/fotos/ kopiert.
+
+Aus  raum-g3.jpg  wird  public/fotos/raum-g3.webp
+-> in public/daten/fahrzeug.json also "raum-g3.webp" eintragen.
+
+Dateinamen, die mit "geraet-" beginnen, werden auf 800 px verkleinert (Gerätefotos).
+Die *.svg-Dateien sind nur Platzhalter und können gelöscht werden, sobald echte Fotos da sind.

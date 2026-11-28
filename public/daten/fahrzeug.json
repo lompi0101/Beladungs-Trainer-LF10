@@ -1,0 +1,1361 @@
+{
+  "version": 1,
+  "name": "LF 10 KatS",
+  "organisation": "Freiwillige Feuerwehr Burgwald",
+  "editorPin": "112",
+  "ansichten": [
+    {
+      "id": "fahrerseite",
+      "name": "Fahrerseite",
+      "foto": "ansicht-fahrerseite.webp"
+    },
+    {
+      "id": "beifahrerseite",
+      "name": "Beifahrerseite",
+      "foto": "ansicht-beifahrerseite.webp"
+    },
+    {
+      "id": "heck",
+      "name": "Heck",
+      "foto": "ansicht-heck.webp"
+    },
+    {
+      "id": "dach",
+      "name": "Dach",
+      "foto": "ansicht-dach.webp"
+    }
+  ],
+  "geraeteraeume": [
+    {
+      "id": "g1",
+      "kuerzel": "G1",
+      "name": "Strom und Beleuchtung",
+      "foto": "raum-g1.webp",
+      "ansichtId": "fahrerseite",
+      "bereich": [
+        [
+          0.3125,
+          0.2556
+        ],
+        [
+          0.5,
+          0.2556
+        ],
+        [
+          0.5,
+          0.7667
+        ],
+        [
+          0.3125,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "g3",
+      "kuerzel": "G3",
+      "name": "Wasserführung",
+      "foto": "raum-g3.webp",
+      "ansichtId": "fahrerseite",
+      "bereich": [
+        [
+          0.5,
+          0.2556
+        ],
+        [
+          0.6875,
+          0.2556
+        ],
+        [
+          0.6875,
+          0.7667
+        ],
+        [
+          0.5,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "g5",
+      "kuerzel": "G5",
+      "name": "Wasserentnahme",
+      "foto": "raum-g5.webp",
+      "ansichtId": "fahrerseite",
+      "bereich": [
+        [
+          0.6875,
+          0.2556
+        ],
+        [
+          0.9,
+          0.2556
+        ],
+        [
+          0.9,
+          0.7667
+        ],
+        [
+          0.6875,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "g2",
+      "kuerzel": "G2",
+      "name": "Technische Hilfe",
+      "foto": "raum-g2.webp",
+      "ansichtId": "beifahrerseite",
+      "bereich": [
+        [
+          0.5,
+          0.2556
+        ],
+        [
+          0.6875,
+          0.2556
+        ],
+        [
+          0.6875,
+          0.7667
+        ],
+        [
+          0.5,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "g4",
+      "kuerzel": "G4",
+      "name": "Pumpe und B-Schläuche",
+      "foto": "raum-g4.webp",
+      "ansichtId": "beifahrerseite",
+      "bereich": [
+        [
+          0.3125,
+          0.2556
+        ],
+        [
+          0.5,
+          0.2556
+        ],
+        [
+          0.5,
+          0.7667
+        ],
+        [
+          0.3125,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "g6",
+      "kuerzel": "G6",
+      "name": "Sanität und Absicherung",
+      "foto": "raum-g6.webp",
+      "ansichtId": "beifahrerseite",
+      "bereich": [
+        [
+          0.1,
+          0.2556
+        ],
+        [
+          0.3125,
+          0.2556
+        ],
+        [
+          0.3125,
+          0.7667
+        ],
+        [
+          0.1,
+          0.7667
+        ]
+      ]
+    },
+    {
+      "id": "gr",
+      "kuerzel": "GR",
+      "name": "Heck – Tragkraftspritze",
+      "foto": "raum-gr.webp",
+      "ansichtId": "heck",
+      "bereich": [
+        [
+          0.25,
+          0.2222
+        ],
+        [
+          0.75,
+          0.2222
+        ],
+        [
+          0.75,
+          0.8
+        ],
+        [
+          0.25,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "dach",
+      "kuerzel": "D",
+      "name": "Dach",
+      "foto": "raum-dach.webp",
+      "ansichtId": "dach",
+      "bereich": [
+        [
+          0.325,
+          0.175
+        ],
+        [
+          0.95,
+          0.175
+        ],
+        [
+          0.95,
+          0.825
+        ],
+        [
+          0.325,
+          0.825
+        ]
+      ]
+    }
+  ],
+  "faecher": [
+    {
+      "id": "g1-oben",
+      "raumId": "g1",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g1-mitte",
+      "raumId": "g1",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.58
+        ],
+        [
+          0.07,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "g1-unten",
+      "raumId": "g1",
+      "name": "Auszug unten",
+      "bereich": [
+        [
+          0.07,
+          0.62
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g3-oben-links",
+      "raumId": "g3",
+      "name": "Oberes Fach links",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.48,
+          0.1
+        ],
+        [
+          0.48,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g3-oben-rechts",
+      "raumId": "g3",
+      "name": "Oberes Fach rechts",
+      "bereich": [
+        [
+          0.52,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.52,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g3-mitte",
+      "raumId": "g3",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.58
+        ],
+        [
+          0.07,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "g3-unten",
+      "raumId": "g3",
+      "name": "Unteres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.62
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g5-oben",
+      "raumId": "g5",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g5-mitte",
+      "raumId": "g5",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.58
+        ],
+        [
+          0.07,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "g5-unten",
+      "raumId": "g5",
+      "name": "Unteres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.62
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g2-oben",
+      "raumId": "g2",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g2-mitte",
+      "raumId": "g2",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.58
+        ],
+        [
+          0.07,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "g2-unten",
+      "raumId": "g2",
+      "name": "Unteres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.62
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g4-oben",
+      "raumId": "g4",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g4-mitte",
+      "raumId": "g4",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.07,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "g4-unten",
+      "raumId": "g4",
+      "name": "Unteres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.66
+        ],
+        [
+          0.93,
+          0.66
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g6-oben",
+      "raumId": "g6",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.1
+        ],
+        [
+          0.93,
+          0.1
+        ],
+        [
+          0.93,
+          0.33
+        ],
+        [
+          0.07,
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "g6-mitte",
+      "raumId": "g6",
+      "name": "Mittleres Fach",
+      "bereich": [
+        [
+          0.07,
+          0.37
+        ],
+        [
+          0.93,
+          0.37
+        ],
+        [
+          0.93,
+          0.58
+        ],
+        [
+          0.07,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "g6-unten-links",
+      "raumId": "g6",
+      "name": "Unteres Fach links",
+      "bereich": [
+        [
+          0.07,
+          0.62
+        ],
+        [
+          0.48,
+          0.62
+        ],
+        [
+          0.48,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "g6-unten-rechts",
+      "raumId": "g6",
+      "name": "Unteres Fach rechts",
+      "bereich": [
+        [
+          0.52,
+          0.62
+        ],
+        [
+          0.93,
+          0.62
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.52,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "gr-oben",
+      "raumId": "gr",
+      "name": "Oberes Fach",
+      "bereich": [
+        [
+          0.07,
+          0.08
+        ],
+        [
+          0.93,
+          0.08
+        ],
+        [
+          0.93,
+          0.3
+        ],
+        [
+          0.07,
+          0.3
+        ]
+      ]
+    },
+    {
+      "id": "gr-mitte",
+      "raumId": "gr",
+      "name": "Seitenfach links",
+      "bereich": [
+        [
+          0.07,
+          0.34
+        ],
+        [
+          0.3,
+          0.34
+        ],
+        [
+          0.3,
+          0.92
+        ],
+        [
+          0.07,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "gr-unten",
+      "raumId": "gr",
+      "name": "Pumpenauszug",
+      "bereich": [
+        [
+          0.34,
+          0.34
+        ],
+        [
+          0.93,
+          0.34
+        ],
+        [
+          0.93,
+          0.92
+        ],
+        [
+          0.34,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "dach-saug",
+      "raumId": "dach",
+      "name": "Saugschlauchhalterung",
+      "bereich": [
+        [
+          0.05,
+          0.08
+        ],
+        [
+          0.95,
+          0.08
+        ],
+        [
+          0.95,
+          0.38
+        ],
+        [
+          0.05,
+          0.38
+        ]
+      ]
+    },
+    {
+      "id": "dach-leiter",
+      "raumId": "dach",
+      "name": "Leiterhalterung",
+      "bereich": [
+        [
+          0.05,
+          0.44
+        ],
+        [
+          0.6,
+          0.44
+        ],
+        [
+          0.6,
+          0.92
+        ],
+        [
+          0.05,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "dach-kasten",
+      "raumId": "dach",
+      "name": "Dachkasten",
+      "bereich": [
+        [
+          0.66,
+          0.44
+        ],
+        [
+          0.95,
+          0.44
+        ],
+        [
+          0.95,
+          0.92
+        ],
+        [
+          0.66,
+          0.92
+        ]
+      ]
+    }
+  ],
+  "geraete": [
+    {
+      "id": "flutlichtstrahler-1000-w",
+      "name": "Flutlichtstrahler 1000 W",
+      "synonyme": [
+        "Scheinwerfer",
+        "Strahler",
+        "Flutlicht"
+      ],
+      "anzahl": 2,
+      "fachId": "g1-oben"
+    },
+    {
+      "id": "stativ-fuer-flutlicht",
+      "name": "Stativ für Flutlicht",
+      "synonyme": [
+        "Lichtstativ",
+        "Teleskopstativ"
+      ],
+      "anzahl": 2,
+      "fachId": "g1-oben"
+    },
+    {
+      "id": "leitungstrommel-230-v",
+      "name": "Leitungstrommel 230 V",
+      "synonyme": [
+        "Kabeltrommel",
+        "Kabelrolle"
+      ],
+      "anzahl": 2,
+      "fachId": "g1-mitte"
+    },
+    {
+      "id": "stromverteiler-230-v",
+      "name": "Stromverteiler 230 V",
+      "synonyme": [
+        "Verteiler Strom"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-mitte"
+    },
+    {
+      "id": "verlaengerungsleitung-25-m",
+      "name": "Verlängerungsleitung 25 m",
+      "synonyme": [
+        "Verlängerungskabel",
+        "Kabel"
+      ],
+      "anzahl": 2,
+      "fachId": "g1-mitte"
+    },
+    {
+      "id": "stromerzeuger-8-kva",
+      "name": "Stromerzeuger 8 kVA",
+      "synonyme": [
+        "Aggregat",
+        "Generator",
+        "Stromaggregat",
+        "SEA"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-unten"
+    },
+    {
+      "id": "verteiler-b-cbc",
+      "name": "Verteiler B-CBC",
+      "synonyme": [
+        "Verteiler",
+        "Wasserverteiler"
+      ],
+      "anzahl": 1,
+      "fachId": "g3-oben-links"
+    },
+    {
+      "id": "uebergangsstueck-b-c",
+      "name": "Übergangsstück B-C",
+      "synonyme": [
+        "Übergangsstück",
+        "Reduzierstück"
+      ],
+      "anzahl": 2,
+      "fachId": "g3-oben-links"
+    },
+    {
+      "id": "hohlstrahlrohr-c",
+      "name": "Hohlstrahlrohr C",
+      "synonyme": [
+        "HSR",
+        "C-Strahlrohr",
+        "Strahlrohr"
+      ],
+      "anzahl": 3,
+      "fachId": "g3-oben-rechts"
+    },
+    {
+      "id": "mehrzweckstrahlrohr-b",
+      "name": "Mehrzweckstrahlrohr B",
+      "synonyme": [
+        "BM-Strahlrohr",
+        "B-Strahlrohr"
+      ],
+      "anzahl": 1,
+      "fachId": "g3-oben-rechts"
+    },
+    {
+      "id": "kupplungsschluessel-abc",
+      "name": "Kupplungsschlüssel ABC",
+      "synonyme": [
+        "Kupplungsschlüssel",
+        "Schlüssel ABC"
+      ],
+      "anzahl": 4,
+      "fachId": "g3-mitte"
+    },
+    {
+      "id": "schlauchhalter",
+      "name": "Schlauchhalter",
+      "synonyme": [
+        "Seilschlauchhalter"
+      ],
+      "anzahl": 4,
+      "fachId": "g3-mitte"
+    },
+    {
+      "id": "schlauchbinde",
+      "name": "Schlauchbinde",
+      "synonyme": [
+        "Schlauchbandage"
+      ],
+      "anzahl": 4,
+      "fachId": "g3-mitte"
+    },
+    {
+      "id": "c-druckschlauch-15-m",
+      "name": "C-Druckschlauch 15 m",
+      "synonyme": [
+        "C-Schlauch",
+        "C-Länge",
+        "C42"
+      ],
+      "anzahl": 8,
+      "fachId": "g3-unten"
+    },
+    {
+      "id": "schlauchtragekorb",
+      "name": "Schlauchtragekorb",
+      "synonyme": [
+        "Tragekorb",
+        "Schlauchkorb"
+      ],
+      "anzahl": 3,
+      "fachId": "g3-unten"
+    },
+    {
+      "id": "standrohr-2b",
+      "name": "Standrohr 2B",
+      "synonyme": [
+        "Standrohr"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-oben"
+    },
+    {
+      "id": "unterflurhydrantenschluessel",
+      "name": "Unterflurhydrantenschlüssel",
+      "synonyme": [
+        "UH-Schlüssel",
+        "Hydrantenschlüssel"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-oben"
+    },
+    {
+      "id": "ueberflurhydrantenschluessel",
+      "name": "Überflurhydrantenschlüssel",
+      "synonyme": [
+        "ÜH-Schlüssel"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-oben"
+    },
+    {
+      "id": "saugkorb-a",
+      "name": "Saugkorb A",
+      "synonyme": [
+        "Saugkorb"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-mitte"
+    },
+    {
+      "id": "ventilleine",
+      "name": "Ventilleine",
+      "synonyme": [
+        "Leine Saugkorb"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-mitte"
+    },
+    {
+      "id": "halteleine",
+      "name": "Halteleine",
+      "anzahl": 1,
+      "fachId": "g5-mitte"
+    },
+    {
+      "id": "kupplungsschluessel-abc-g5",
+      "name": "Kupplungsschlüssel ABC",
+      "synonyme": [
+        "Kupplungsschlüssel",
+        "Schlüssel ABC"
+      ],
+      "anzahl": 2,
+      "fachId": "g5-unten"
+    },
+    {
+      "id": "schachthaken",
+      "name": "Schachthaken",
+      "synonyme": [
+        "Gullyhaken",
+        "Kanaldeckelheber"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-unten"
+    },
+    {
+      "id": "sammelstueck-a-2b",
+      "name": "Sammelstück A-2B",
+      "synonyme": [
+        "Sammelstück"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-unten"
+    },
+    {
+      "id": "werkzeugkasten",
+      "name": "Werkzeugkasten",
+      "synonyme": [
+        "Werkzeug",
+        "Werkzeugkiste"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "bolzenschneider",
+      "name": "Bolzenschneider",
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "brechstange",
+      "name": "Brechstange",
+      "synonyme": [
+        "Kuhfuß",
+        "Nageleisen"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "motorsaege",
+      "name": "Motorsäge",
+      "synonyme": [
+        "Kettensäge",
+        "Säge"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-mitte"
+    },
+    {
+      "id": "schnittschutzhose",
+      "name": "Schnittschutzhose",
+      "synonyme": [
+        "Schnittschutzkleidung"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-mitte"
+    },
+    {
+      "id": "sonderkraftstoff-motorsaege",
+      "name": "Sonderkraftstoff Motorsäge",
+      "synonyme": [
+        "Alkylatbenzin",
+        "Kraftstoff Säge"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-mitte"
+    },
+    {
+      "id": "feuerwehraxt",
+      "name": "Feuerwehraxt",
+      "synonyme": [
+        "Axt"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-unten"
+    },
+    {
+      "id": "einreisshaken",
+      "name": "Einreißhaken",
+      "anzahl": 1,
+      "fachId": "g2-unten"
+    },
+    {
+      "id": "schaufel",
+      "name": "Schaufel",
+      "synonyme": [
+        "Spaten"
+      ],
+      "anzahl": 2,
+      "fachId": "g2-unten"
+    },
+    {
+      "id": "besen",
+      "name": "Besen",
+      "anzahl": 1,
+      "fachId": "g2-unten"
+    },
+    {
+      "id": "tauchpumpe-tp-4-1",
+      "name": "Tauchpumpe TP 4/1",
+      "synonyme": [
+        "TP",
+        "Schmutzwasserpumpe",
+        "Tauchpumpe"
+      ],
+      "anzahl": 1,
+      "fachId": "g4-oben"
+    },
+    {
+      "id": "schlauchbruecke",
+      "name": "Schlauchbrücke",
+      "anzahl": 2,
+      "fachId": "g4-oben"
+    },
+    {
+      "id": "b-druckschlauch-20-m",
+      "name": "B-Druckschlauch 20 m",
+      "synonyme": [
+        "B-Schlauch",
+        "B-Länge",
+        "B75"
+      ],
+      "anzahl": 6,
+      "fachId": "g4-mitte"
+    },
+    {
+      "id": "oelbindemittel",
+      "name": "Ölbindemittel",
+      "synonyme": [
+        "Bindemittel",
+        "Ölbinder"
+      ],
+      "anzahl": 2,
+      "fachId": "g4-unten"
+    },
+    {
+      "id": "absperrband",
+      "name": "Absperrband",
+      "synonyme": [
+        "Flatterband"
+      ],
+      "anzahl": 1,
+      "fachId": "g4-unten"
+    },
+    {
+      "id": "sanitaetskasten",
+      "name": "Sanitätskasten",
+      "synonyme": [
+        "Verbandkasten",
+        "San-Kasten",
+        "Erste-Hilfe-Kasten"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-oben"
+    },
+    {
+      "id": "krankentragen-decke",
+      "name": "Krankentragen-Decke",
+      "synonyme": [
+        "Wolldecke",
+        "Decke"
+      ],
+      "anzahl": 2,
+      "fachId": "g6-oben"
+    },
+    {
+      "id": "feuerwehrleine",
+      "name": "Feuerwehrleine",
+      "synonyme": [
+        "Leine",
+        "Fangleine"
+      ],
+      "anzahl": 4,
+      "fachId": "g6-mitte"
+    },
+    {
+      "id": "warnweste",
+      "name": "Warnweste",
+      "synonyme": [
+        "Weste"
+      ],
+      "anzahl": 9,
+      "fachId": "g6-mitte"
+    },
+    {
+      "id": "verkehrsleitkegel",
+      "name": "Verkehrsleitkegel",
+      "synonyme": [
+        "Pylonen",
+        "Leitkegel",
+        "Hütchen"
+      ],
+      "anzahl": 6,
+      "fachId": "g6-unten-links"
+    },
+    {
+      "id": "warndreieck",
+      "name": "Warndreieck",
+      "anzahl": 2,
+      "fachId": "g6-unten-links"
+    },
+    {
+      "id": "krankentrage",
+      "name": "Krankentrage",
+      "synonyme": [
+        "Trage"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-unten-rechts"
+    },
+    {
+      "id": "faltsignal",
+      "name": "Faltsignal",
+      "synonyme": [
+        "Warnschild"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-unten-rechts"
+    },
+    {
+      "id": "schaummittelbehaelter-20-l",
+      "name": "Schaummittelbehälter 20 l",
+      "synonyme": [
+        "Schaummittel",
+        "Schaummittelkanister"
+      ],
+      "anzahl": 2,
+      "fachId": "gr-oben"
+    },
+    {
+      "id": "zumischer-z-2",
+      "name": "Zumischer Z 2",
+      "synonyme": [
+        "Zumischer",
+        "Z2"
+      ],
+      "anzahl": 1,
+      "fachId": "gr-oben"
+    },
+    {
+      "id": "mittelschaumrohr-m-4",
+      "name": "Mittelschaumrohr M 4",
+      "synonyme": [
+        "M4",
+        "Schaumrohr"
+      ],
+      "anzahl": 1,
+      "fachId": "gr-oben"
+    },
+    {
+      "id": "kraftstoffkanister-10-l",
+      "name": "Kraftstoffkanister 10 l",
+      "synonyme": [
+        "Benzinkanister",
+        "Kanister"
+      ],
+      "anzahl": 2,
+      "fachId": "gr-mitte"
+    },
+    {
+      "id": "tragkraftspritze-pfpn-10-1500",
+      "name": "Tragkraftspritze PFPN 10-1500",
+      "synonyme": [
+        "TS",
+        "Pumpe",
+        "PFPN"
+      ],
+      "anzahl": 1,
+      "fachId": "gr-unten"
+    },
+    {
+      "id": "a-saugschlauch-1-6-m",
+      "name": "A-Saugschlauch 1,6 m",
+      "synonyme": [
+        "Saugschlauch",
+        "A-Saugschlauch"
+      ],
+      "anzahl": 4,
+      "fachId": "dach-saug"
+    },
+    {
+      "id": "steckleiterteil",
+      "name": "Steckleiterteil",
+      "synonyme": [
+        "Steckleiter",
+        "Leiter"
+      ],
+      "anzahl": 4,
+      "fachId": "dach-leiter"
+    },
+    {
+      "id": "wathose",
+      "name": "Wathose",
+      "synonyme": [
+        "Watstiefel"
+      ],
+      "anzahl": 2,
+      "fachId": "dach-kasten"
+    },
+    {
+      "id": "abdeckplane",
+      "name": "Abdeckplane",
+      "synonyme": [
+        "Plane"
+      ],
+      "anzahl": 2,
+      "fachId": "dach-kasten"
+    }
+  ]
+}
