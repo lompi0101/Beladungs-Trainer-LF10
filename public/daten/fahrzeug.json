@@ -274,12 +274,35 @@
   ],
   "faecher": [
     {
-      "id": "g1-1-1",
+      "id": "g1-tasche",
       "raumId": "g1",
-      "name": "G 1/1 – oben links",
+      "name": "G 1/1 – oben links (Tasche)",
       "bereich": [
         [
           0.05,
+          0.02
+        ],
+        [
+          0.33,
+          0.02
+        ],
+        [
+          0.33,
+          0.18
+        ],
+        [
+          0.05,
+          0.18
+        ]
+      ]
+    },
+    {
+      "id": "g1-1-1",
+      "raumId": "g1",
+      "name": "G 1/1 – oben rechts (Getränkekiste)",
+      "bereich": [
+        [
+          0.33,
           0.02
         ],
         [
@@ -291,7 +314,7 @@
           0.18
         ],
         [
-          0.05,
+          0.33,
           0.18
         ]
       ]
@@ -2028,7 +2051,7 @@
         "schwarze Tasche"
       ],
       "anzahl": 1,
-      "fachId": "g1-1-1"
+      "fachId": "g1-tasche"
     },
     {
       "id": "motorsaege",
