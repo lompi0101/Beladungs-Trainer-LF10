@@ -299,7 +299,7 @@
     {
       "id": "g1-1-2",
       "raumId": "g1",
-      "name": "G 1/2 – Kiste oben rechts",
+      "name": "G 1/2 – Kiste Motorsäge",
       "bereich": [
         [
           0.58,
@@ -316,6 +316,29 @@
         [
           0.58,
           0.18
+        ]
+      ]
+    },
+    {
+      "id": "g1-wanne",
+      "raumId": "g1",
+      "name": "Unter der Getränkekiste",
+      "bereich": [
+        [
+          0.28,
+          0.18
+        ],
+        [
+          0.57,
+          0.18
+        ],
+        [
+          0.57,
+          0.31
+        ],
+        [
+          0.28,
+          0.31
         ]
       ]
     },
@@ -368,7 +391,7 @@
     {
       "id": "g1-1-3",
       "raumId": "g1",
-      "name": "G 1/3 – Kiste „Verkehrsunfall“",
+      "name": "G 1/3 – Kiste Verkehrsunfall",
       "bereich": [
         [
           0.28,
@@ -437,7 +460,7 @@
     {
       "id": "g1-1-4",
       "raumId": "g1",
-      "name": "G 1/4 – Kiste „Handwerkzeug“",
+      "name": "G 1/4 – Kiste Handwerkzeug",
       "bereich": [
         [
           0.28,
@@ -1516,6 +1539,7 @@
       "id": "getraenkekiste-wasser",
       "name": "Getränkekiste (Wasser)",
       "synonyme": [
+        "Wasserkasten",
         "Getränke",
         "Wasser"
       ],
@@ -1524,9 +1548,9 @@
     },
     {
       "id": "leitungstrommel",
-      "name": "Leitungstrommel",
+      "name": "Kabeltrommel",
       "synonyme": [
-        "Kabeltrommel",
+        "Leitungstrommel",
         "Kabelrolle"
       ],
       "anzahl": 1,
@@ -1534,20 +1558,20 @@
     },
     {
       "id": "stromerzeuger",
-      "name": "Stromerzeuger",
+      "name": "Stromaggregat",
       "synonyme": [
-        "Aggregat",
+        "Stromerzeuger",
         "Generator",
-        "Stromaggregat"
+        "Aggregat"
       ],
       "anzahl": 1,
       "fachId": "g1-1-6"
     },
     {
       "id": "kraftstoffkanister",
-      "name": "Kraftstoffkanister",
+      "name": "Benzinkanister",
       "synonyme": [
-        "Benzinkanister",
+        "Kraftstoffkanister",
         "Kanister"
       ],
       "anzahl": 1,
@@ -1992,6 +2016,127 @@
       ],
       "anzahl": 1,
       "fachId": "g2-2-6"
+    },
+    {
+      "id": "atemschutz-notfallset",
+      "name": "Atemschutz-Notfallset (Flasche mit Maske)",
+      "synonyme": [
+        "Rettungsset Atemschutz",
+        "Notfallset",
+        "Atemschutznotfall",
+        "Rettung Innenangriff",
+        "schwarze Tasche"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-1"
+    },
+    {
+      "id": "motorsaege",
+      "name": "Motorsäge",
+      "synonyme": [
+        "Kettensäge",
+        "Säge"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-2"
+    },
+    {
+      "id": "motorsaegen-zubehoer",
+      "name": "Motorsägen-Zubehör",
+      "synonyme": [
+        "Zubehör Motorsäge",
+        "Kettensäge Zubehör"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-2"
+    },
+    {
+      "id": "oelauffangwanne",
+      "name": "Ölauffangwanne",
+      "synonyme": [
+        "Auffangwanne",
+        "Wanne"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-wanne"
+    },
+    {
+      "id": "lichtmast-stativ",
+      "name": "Dreibein-Stativ für Lichtmast",
+      "synonyme": [
+        "Stativ",
+        "Dreibein",
+        "Lichtmast"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-links-oben"
+    },
+    {
+      "id": "lichtmast-aufsatz",
+      "name": "Lichtmast-Aufsatz mit 2 Strahlern",
+      "synonyme": [
+        "Strahler",
+        "Scheinwerfer",
+        "Flutlicht",
+        "Lichtmast"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-links-mitte"
+    },
+    {
+      "id": "kiste-verkehrsunfall",
+      "name": "Kiste Verkehrsunfall",
+      "synonyme": [
+        "Verkehrsunfall",
+        "VU-Kiste"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-3"
+    },
+    {
+      "id": "spineboard",
+      "name": "Spineboard",
+      "synonyme": [
+        "Rettungsbrett",
+        "Wirbelsäulenbrett",
+        "Trage"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-rechts"
+    },
+    {
+      "id": "kiste-handwerkzeug",
+      "name": "Kiste Handwerkzeug",
+      "synonyme": [
+        "Handwerkzeug",
+        "Werkzeug",
+        "Werkzeugkiste"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-4"
+    },
+    {
+      "id": "tauchmotorpumpe",
+      "name": "Tauchmotorpumpe",
+      "synonyme": [
+        "Tauchpumpe",
+        "TP",
+        "Schmutzwasserpumpe",
+        "Pumpe"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-5"
+    },
+    {
+      "id": "personenschutzeinrichtung",
+      "name": "Personenschutzeinrichtung",
+      "synonyme": [
+        "PRCD",
+        "Personenschutzschalter",
+        "FI-Schalter"
+      ],
+      "anzahl": 1,
+      "fachId": "g1-1-5"
     }
   ]
 }
