@@ -197,31 +197,6 @@
       ]
     },
     {
-      "id": "ua",
-      "kuerzel": "UA",
-      "name": "Unter dem Aufbau",
-      "foto": "",
-      "ansichtId": "heck",
-      "bereich": [
-        [
-          0.25,
-          0.7
-        ],
-        [
-          0.77,
-          0.7
-        ],
-        [
-          0.77,
-          0.79
-        ],
-        [
-          0.25,
-          0.79
-        ]
-      ]
-    },
-    {
       "id": "dl",
       "kuerzel": "DL",
       "name": "Dach links",
@@ -1576,12 +1551,6 @@
       "bereich": []
     },
     {
-      "id": "ua-abgas",
-      "raumId": "ua",
-      "name": "Unter dem Aufbau",
-      "bereich": []
-    },
-    {
       "id": "dl-scheinwerfer",
       "raumId": "dl",
       "name": "Halterung am Dachkasten",
@@ -1945,7 +1914,7 @@
       "synonyme": [
         "Leine"
       ],
-      "anzahl": 2,
+      "anzahl": 1,
       "fachId": "gr-taschen"
     },
     {
@@ -2005,24 +1974,6 @@
       ],
       "anzahl": 1,
       "fachId": "gr-unklar"
-    },
-    {
-      "id": "abgasschlauch-stromerzeuger",
-      "name": "Abgasschlauch Stromerzeuger",
-      "synonyme": [
-        "Abgasschlauch"
-      ],
-      "anzahl": 1,
-      "fachId": "ua-abgas"
-    },
-    {
-      "id": "abgasschlauch-fahrzeug",
-      "name": "Abgasschlauch Fahrzeug",
-      "synonyme": [
-        "Abgasschlauch"
-      ],
-      "anzahl": 1,
-      "fachId": "ua-abgas"
     },
     {
       "id": "verlaengerung-fuer-scheinwerfer",
@@ -2646,6 +2597,15 @@
       ],
       "anzahl": 1,
       "fachId": "g6-unten"
+    },
+    {
+      "id": "halteleine",
+      "name": "Halteleine",
+      "synonyme": [
+        "Leine"
+      ],
+      "anzahl": 1,
+      "fachId": "gr-taschen"
     }
   ]
 }
