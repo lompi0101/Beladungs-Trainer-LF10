@@ -10,11 +10,15 @@ import { bewerteWo, planeWiederholung, standortImRaum, waehleGeraete } from '../
 import { geraeteImRaum } from '../logik/fortschritt';
 import { vibriere } from '../komponenten/feedback';
 
+/**
+ * Ablauf: Erst ein Tor (Geräteraum) antippen – ohne Bewertung –, dann ein Fach im Raum.
+ * Erst nach der Wahl des Fachs kommt "richtig" oder "falsch". Man kann vorher jederzeit ein
+ * anderes Tor wählen.
+ */
 type Phase =
   | { art: 'raum'; hinweis?: string }
-  | { art: 'raumFalsch'; gewaehlt: string }
-  | { art: 'fach'; hinweis?: string }
-  | { art: 'ergebnis'; richtig: boolean; gewaehltesFach?: string };
+  | { art: 'fach'; raumId: string; hinweis?: string }
+  | { art: 'ergebnis'; richtig: boolean; raumId: string; fachId: string };
 
 export function QuizWo({ raumId }: { raumId?: string }) {
   const { fahrzeug, idx, lernstand, antworte, einstellungen, fotoUrl } = useApp();
@@ -25,12 +29,10 @@ export function QuizWo({ raumId }: { raumId?: string }) {
   const [runde, setRunde] = useState<Geraet[]>(neueRunde);
   const [index, setIndex] = useState(0);
   const [wiederholt] = useState(() => new Set<string>());
-  const startPhase = (): Phase => (filterRaum ? { art: 'fach' } : { art: 'raum' });
+  const startPhase = (): Phase => (filterRaum ? { art: 'fach', raumId: filterRaum.id } : { art: 'raum' });
   const [phase, setPhase] = useState<Phase>(startPhase);
-  const [fehlerInFrage, setFehlerInFrage] = useState(false);
   const [ergebnisse, setErgebnisse] = useState<{ id: string; richtig: boolean }[]>([]);
   const [ansichtId, setAnsichtId] = useState(fahrzeug.ansichten[0]?.id ?? '');
-  const [raumWahl, setRaumWahl] = useState<string | undefined>();
 
   const titel = filterRaum ? `Wo liegt …? (${filterRaum.kuerzel})` : 'Wo liegt …?';
   if (pool.length === 0) {
@@ -55,7 +57,6 @@ export function QuizWo({ raumId }: { raumId?: string }) {
             setIndex(0);
             wiederholt.clear();
             setErgebnisse([]);
-            setFehlerInFrage(false);
             setPhase(startPhase());
           }}
         />
@@ -64,57 +65,40 @@ export function QuizWo({ raumId }: { raumId?: string }) {
   }
 
   const geraet = runde[index];
-  // Liegt das Gerät mehrfach im Fahrzeug, gilt der Standort im gewählten Raum
-  const ziel = (raumWahl && standortImRaum(idx, geraet, raumWahl)) || geraet;
-  const fach = idx.fach.get(ziel.fachId)!;
-  const raum = idx.raum.get(fach.raumId)!;
-  const faecher = idx.faecherJeRaum.get(raum.id) ?? [];
-
-  const abschliessen = (richtig: boolean, gewaehltesFach?: string) => {
-    antworte([{ id: geraet.id, richtig }]);
-    setErgebnisse((e) => [...e, { id: geraet.id, richtig }]);
-    if (!richtig) vibriere();
-    setPhase({ art: 'ergebnis', richtig, gewaehltesFach });
-  };
 
   const waehleRaum = (id: string | undefined) => {
     if (phase.art !== 'raum') return;
-    if (!id) return setPhase({ art: 'raum', hinweis: 'Tippe direkt auf einen Geräteraum (die markierten Flächen).' });
-    if (bewerteWo(idx, geraet, id) === 'richtig') {
-      setRaumWahl(id);
-      setPhase({ art: 'fach' });
-    }
-    else {
-      setFehlerInFrage(true);
-      vibriere();
-      setAnsichtId(raum.ansichtId);
-      setPhase({ art: 'raumFalsch', gewaehlt: id });
-    }
+    if (!id) return setPhase({ art: 'raum', hinweis: 'Tippe direkt auf ein Tor (die markierten Flächen).' });
+    setPhase({ art: 'fach', raumId: id });
+    window.scrollTo(0, 0);
   };
 
   const waehleFach = (id: string | undefined) => {
     if (phase.art !== 'fach') return;
-    if (!id) return setPhase({ art: 'fach', hinweis: 'Tippe direkt auf ein Fach (die markierten Flächen).' });
-    const ok = bewerteWo(idx, geraet, raum.id, id) === 'richtig' && !fehlerInFrage;
-    abschliessen(ok, id);
+    if (!id) return setPhase({ ...phase, hinweis: 'Tippe direkt auf ein Fach (die grauen Flächen).' });
+    const richtig = bewerteWo(idx, geraet, phase.raumId, id) === 'richtig';
+    antworte([{ id: geraet.id, richtig }]);
+    setErgebnisse((e) => [...e, { id: geraet.id, richtig }]);
+    if (!richtig) vibriere();
+    setPhase({ art: 'ergebnis', richtig, raumId: phase.raumId, fachId: id });
+  };
+
+  const anderesTor = () => {
+    if (phase.art !== 'fach') return;
+    const r = idx.raum.get(phase.raumId);
+    if (r) setAnsichtId(r.ansichtId);
+    setPhase({ art: 'raum' });
   };
 
   const weiter = () => {
-    let neueRunde = runde;
-    if (phase.art === 'ergebnis' && !phase.richtig) {
-      neueRunde = planeWiederholung(runde, index, wiederholt);
-      setRunde(neueRunde);
-    }
+    if (phase.art === 'ergebnis' && !phase.richtig) setRunde(planeWiederholung(runde, index, wiederholt));
     setIndex(index + 1);
-    setFehlerInFrage(false);
-    setRaumWahl(undefined);
     setPhase(startPhase());
     window.scrollTo(0, 0);
   };
 
   // Räume/Fächer ohne eingezeichneten Bereich als Knöpfe anbieten
   const ohneBereichRaeume = (idx.raeumeJeAnsicht.get(ansichtId) ?? []).filter((r) => r.bereich.length < 3);
-  const ohneBereichFaecher = faecher.filter((x) => x.bereich.length < 3);
 
   return (
     <>
@@ -131,17 +115,15 @@ export function QuizWo({ raumId }: { raumId?: string }) {
 
       <section class="frage-karte" aria-live="polite">
         <small>Wo liegt …</small>
-        <strong>
-          {geraet.anzahl > 1 && `${geraet.anzahl}× `}
-          {geraet.name}?
-        </strong>
+        {/* ohne Anzahl: manche Geräte liegen an mehreren Stellen in unterschiedlicher Anzahl */}
+        <strong>{geraet.name}?</strong>
         {geraet.synonyme && geraet.synonyme.length > 0 && <small>auch: {geraet.synonyme.join(', ')}</small>}
       </section>
 
       {phase.art === 'raum' && (
         <>
           <p class="anweisung">
-            <span class="schritt">1</span> Tippe auf den richtigen <strong>Geräteraum</strong>.
+            <span class="schritt">1</span> Welches <strong>Tor</strong> öffnest du?
           </p>
           <FahrzeugAnsicht ansichtId={ansichtId} onAnsicht={setAnsichtId} onRaum={(r) => waehleRaum(r?.id)} hinweis={phase.hinweis} />
           {ohneBereichRaeume.length > 0 && (
@@ -156,71 +138,104 @@ export function QuizWo({ raumId }: { raumId?: string }) {
         </>
       )}
 
-      {phase.art === 'raumFalsch' && (
-        <>
-          <div class="meldung meldung-falsch" role="alert">
-            <Symbol name="kreuz" />
-            <span>
-              Leider falsch. Richtig ist <strong>{raum.kuerzel} – {raum.name}</strong>
-              {idx.ansicht.get(raum.ansichtId) && ` (${idx.ansicht.get(raum.ansichtId)!.name})`}.
-            </span>
-          </div>
-          <FahrzeugAnsicht
-            ansichtId={ansichtId}
-            onAnsicht={setAnsichtId}
-            klasse={(r) => (r.id === raum.id ? 'hs-richtig' : r.id === phase.gewaehlt ? 'hs-falsch' : 'hs-blass')}
-          />
-          <button class="knopf knopf-haupt knopf-breit" onClick={() => abschliessen(false)}>
-            Richtiges Fach zeigen <Symbol name="weiter" />
-          </button>
-        </>
-      )}
+      {/* als Funktionsaufruf statt <Komponente>, damit das Foto beim Neuzeichnen nicht neu geladen wird */}
+      {phase.art === 'fach' && FachWahl({ raumId: phase.raumId, hinweis: phase.hinweis, onFach: waehleFach, onZurueck: filterRaum ? undefined : anderesTor })}
 
-      {phase.art === 'fach' && (
-        <>
-          <p class="anweisung">
-            <span class="schritt">2</span> Richtig, <strong>{raum.kuerzel}</strong>! Und in welchem <strong>Fach</strong>?
-          </p>
-          <FotoMitHotspots foto={fotoUrl(raum.foto)} alt={`Geräteraum ${raum.kuerzel}`} hotspots={faecher.map((x) => ({ id: x.id, bereich: x.bereich }))} onTipp={waehleFach} />
-          {phase.hinweis && <p class="hinweis klein">{phase.hinweis}</p>}
-          {ohneBereichFaecher.length > 0 && (
-            <div class="knopf-reihe">
-              {ohneBereichFaecher.map((x) => (
-                <button key={x.id} class="knopf" onClick={() => waehleFach(x.id)}>
-                  {x.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </>
-      )}
+      {phase.art === 'ergebnis' && Ergebnis({ geraet, phase })}
 
       {phase.art === 'ergebnis' && (
-        <>
-          <div class={'meldung ' + (phase.richtig ? 'meldung-richtig' : 'meldung-falsch')} role="alert">
-            <Symbol name={phase.richtig ? 'haken' : 'kreuz'} />
-            <span>
-              {phase.richtig ? 'Richtig! ' : phase.gewaehltesFach ? 'Leider falsches Fach. ' : 'So wäre es richtig: '}
-              <strong>
-                {geraet.name}
-              </strong>{' '}
-              liegt in <strong>{raum.kuerzel} – {fach.name}</strong>.
-            </span>
-          </div>
-          <FotoMitHotspots
-            foto={fotoUrl(raum.foto)}
-            alt={`Geräteraum ${raum.kuerzel}, richtiges Fach markiert`}
-            hotspots={faecher.map((x) => ({
-              id: x.id,
-              bereich: x.bereich,
-              klasse: x.id === fach.id ? 'hs-richtig' : x.id === phase.gewaehltesFach ? 'hs-falsch' : 'hs-blass',
-            }))}
-          />
-          <button class="knopf knopf-haupt knopf-breit klebt-unten" onClick={weiter} autoFocus>
-            {index + 1 < runde.length || !phase.richtig ? 'Weiter' : 'Ergebnis anzeigen'} <Symbol name="weiter" />
-          </button>
-        </>
+        <button class="knopf knopf-haupt knopf-breit klebt-unten" onClick={weiter} autoFocus>
+          {index + 1 < runde.length || !phase.richtig ? 'Weiter' : 'Ergebnis anzeigen'} <Symbol name="weiter" />
+        </button>
       )}
     </>
   );
+
+  function FachWahl({ raumId: rid, hinweis, onFach, onZurueck }: { raumId: string; hinweis?: string; onFach: (id: string | undefined) => void; onZurueck?: () => void }) {
+    const raum = idx.raum.get(rid)!;
+    const faecher = idx.faecherJeRaum.get(rid) ?? [];
+    const ohneBereich = faecher.filter((x) => x.bereich.length < 3);
+    return (
+      <>
+        <p class="anweisung">
+          <span class="schritt">2</span> Du hast <strong>{raum.kuerzel}</strong> geöffnet. In welchem <strong>Fach</strong> liegt es?
+        </p>
+        <FotoMitHotspots
+          foto={fotoUrl(raum.foto)}
+          alt={`Geräteraum ${raum.kuerzel}`}
+          hotspots={faecher.map((x) => ({ id: x.id, bereich: x.bereich, klasse: 'hs-grau' }))}
+          onTipp={onFach}
+        />
+        {hinweis && <p class="hinweis klein">{hinweis}</p>}
+        {ohneBereich.length > 0 && (
+          <div class="knopf-reihe">
+            {ohneBereich.map((x) => (
+              <button key={x.id} class="knopf" onClick={() => onFach(x.id)}>
+                {x.name}
+              </button>
+            ))}
+          </div>
+        )}
+        {onZurueck && (
+          <button class="knopf knopf-breit" onClick={onZurueck}>
+            <Symbol name="zurueck" /> Anderes Tor wählen
+          </button>
+        )}
+      </>
+    );
+  }
+
+  function Ergebnis({ geraet: g, phase: e }: { geraet: Geraet; phase: { richtig: boolean; raumId: string; fachId: string } }) {
+    // Richtiger Standort: im gewählten Raum (falls das Gerät dort auch liegt), sonst sein eigener
+    const ziel = standortImRaum(idx, g, e.raumId) ?? g;
+    const zielFach = idx.fach.get(ziel.fachId)!;
+    const zielRaum = idx.raum.get(zielFach.raumId)!;
+    const gewRaum = idx.raum.get(e.raumId)!;
+    const gewFach = idx.fach.get(e.fachId);
+    const andererRaum = zielRaum.id !== gewRaum.id;
+    const zielAnsicht = idx.ansicht.get(zielRaum.ansichtId);
+    const faecher = idx.faecherJeRaum.get(zielRaum.id) ?? [];
+    return (
+      <>
+        <div class={'meldung ' + (e.richtig ? 'meldung-richtig' : 'meldung-falsch')} role="alert">
+          <Symbol name={e.richtig ? 'haken' : 'kreuz'} />
+          <span>
+            {e.richtig ? (
+              <>
+                Richtig! <strong>{g.name}</strong> liegt in{' '}
+                <strong>
+                  {zielRaum.kuerzel} – {zielFach.name}
+                </strong>
+                .
+              </>
+            ) : (
+              <>
+                Leider falsch. Du hast {gewRaum.kuerzel} – {gewFach?.name} gewählt. Richtig ist{' '}
+                <strong>
+                  {zielRaum.kuerzel} – {zielFach.name}
+                </strong>
+                {andererRaum && zielAnsicht && ` (${zielAnsicht.name})`}.
+              </>
+            )}
+          </span>
+        </div>
+        {andererRaum && (
+          <FahrzeugAnsicht
+            ansichtId={zielRaum.ansichtId}
+            onAnsicht={() => undefined}
+            klasse={(r) => (r.id === zielRaum.id ? 'hs-richtig' : r.id === gewRaum.id ? 'hs-falsch' : 'hs-blass')}
+          />
+        )}
+        <FotoMitHotspots
+          foto={fotoUrl(zielRaum.foto)}
+          alt={`Geräteraum ${zielRaum.kuerzel}, richtiges Fach markiert`}
+          hotspots={faecher.map((x) => ({
+            id: x.id,
+            bereich: x.bereich,
+            klasse: x.id === zielFach.id ? 'hs-richtig' : x.id === e.fachId ? 'hs-falsch' : 'hs-blass',
+          }))}
+        />
+      </>
+    );
+  }
 }
