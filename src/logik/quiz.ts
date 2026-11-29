@@ -163,13 +163,22 @@ export function bewerteZuordnung(aufgabe: Zuordnungsaufgabe, gewaehlt: Set<strin
 
 export type WoErgebnis = 'richtig' | 'falscherRaum' | 'falschesFach';
 
-/** Antwort im Quiz "Wo liegt …?" auswerten. */
+/**
+ * Wo liegt dieses Gerät in einem bestimmten Raum? Das Gerät selbst – oder ein gleichnamiges
+ * (z. B. Rauchvorhang in G2 UND G5, Kupplungsschlüssel in mehreren Räumen).
+ */
+export function standortImRaum(idx: Index, geraet: Geraet, raumId: string): Geraet | undefined {
+  if (idx.fach.get(geraet.fachId)?.raumId === raumId) return geraet;
+  const name = normalisiere(geraet.name);
+  return (idx.faecherJeRaum.get(raumId) ?? []).flatMap((x) => idx.geraeteJeFach.get(x.id) ?? []).find((g) => normalisiere(g.name) === name);
+}
+
+/** Antwort im Quiz "Wo liegt …?" auswerten. Gleichnamige Geräte an anderer Stelle zählen auch als richtig. */
 export function bewerteWo(idx: Index, geraet: Geraet, raumId: string, fachId?: string): WoErgebnis {
-  const fach = idx.fach.get(geraet.fachId);
-  if (!fach || fach.raumId !== raumId) return 'falscherRaum';
+  const ziel = standortImRaum(idx, geraet, raumId);
+  if (!ziel) return 'falscherRaum';
   if (fachId === undefined) return 'richtig'; // Raum richtig, Fach noch offen
-  // Gleichnamiges Gerät in einem anderen Fach desselben Raums gilt auch als richtig
-  if (fachId === fach.id) return 'richtig';
+  if (fachId === ziel.fachId) return 'richtig';
   const gleichnamig = (idx.geraeteJeFach.get(fachId) ?? []).some((g) => normalisiere(g.name) === normalisiere(geraet.name));
-  return gleichnamig ? 'richtig' : 'falschesFach';
+  return gleichnamig && idx.fach.get(fachId)?.raumId === raumId ? 'richtig' : 'falschesFach';
 }

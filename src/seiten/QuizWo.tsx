@@ -6,7 +6,7 @@ import { FahrzeugAnsicht } from '../komponenten/FahrzeugAnsicht';
 import { FotoMitHotspots } from '../komponenten/FotoMitHotspots';
 import { Rundenende } from '../komponenten/Rundenende';
 import { Symbol } from '../komponenten/Symbole';
-import { bewerteWo, planeWiederholung, waehleGeraete } from '../logik/quiz';
+import { bewerteWo, planeWiederholung, standortImRaum, waehleGeraete } from '../logik/quiz';
 import { geraeteImRaum } from '../logik/fortschritt';
 import { vibriere } from '../komponenten/feedback';
 
@@ -30,6 +30,7 @@ export function QuizWo({ raumId }: { raumId?: string }) {
   const [fehlerInFrage, setFehlerInFrage] = useState(false);
   const [ergebnisse, setErgebnisse] = useState<{ id: string; richtig: boolean }[]>([]);
   const [ansichtId, setAnsichtId] = useState(fahrzeug.ansichten[0]?.id ?? '');
+  const [raumWahl, setRaumWahl] = useState<string | undefined>();
 
   const titel = filterRaum ? `Wo liegt …? (${filterRaum.kuerzel})` : 'Wo liegt …?';
   if (pool.length === 0) {
@@ -63,7 +64,9 @@ export function QuizWo({ raumId }: { raumId?: string }) {
   }
 
   const geraet = runde[index];
-  const fach = idx.fach.get(geraet.fachId)!;
+  // Liegt das Gerät mehrfach im Fahrzeug, gilt der Standort im gewählten Raum
+  const ziel = (raumWahl && standortImRaum(idx, geraet, raumWahl)) || geraet;
+  const fach = idx.fach.get(ziel.fachId)!;
   const raum = idx.raum.get(fach.raumId)!;
   const faecher = idx.faecherJeRaum.get(raum.id) ?? [];
 
@@ -77,7 +80,10 @@ export function QuizWo({ raumId }: { raumId?: string }) {
   const waehleRaum = (id: string | undefined) => {
     if (phase.art !== 'raum') return;
     if (!id) return setPhase({ art: 'raum', hinweis: 'Tippe direkt auf einen Geräteraum (die markierten Flächen).' });
-    if (bewerteWo(idx, geraet, id) === 'richtig') setPhase({ art: 'fach' });
+    if (bewerteWo(idx, geraet, id) === 'richtig') {
+      setRaumWahl(id);
+      setPhase({ art: 'fach' });
+    }
     else {
       setFehlerInFrage(true);
       vibriere();
@@ -101,6 +107,7 @@ export function QuizWo({ raumId }: { raumId?: string }) {
     }
     setIndex(index + 1);
     setFehlerInFrage(false);
+    setRaumWahl(undefined);
     setPhase(startPhase());
     window.scrollTo(0, 0);
   };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { erzeugeIndex } from '../src/daten/typen';
 import { bewerte, leererLernstand, type Lernstand } from '../src/logik/leitner';
-import { bewerteWo, bewerteZuordnung, erzeugeZuordnung, mische, planeWiederholung, waehleFach, waehleGeraete, zufallMitStartwert } from '../src/logik/quiz';
+import { bewerteWo, bewerteZuordnung, erzeugeZuordnung, mische, planeWiederholung, standortImRaum, waehleFach, waehleGeraete, zufallMitStartwert } from '../src/logik/quiz';
 import { statistik, statistikJeRaum, ampel } from '../src/logik/fortschritt';
 import { JETZT, TAG, testFahrzeug } from './hilfen';
 
@@ -80,6 +80,16 @@ describe('Quiz "Wo liegt …?"', () => {
     expect(bewerteWo(idx, g, 'g3')).toBe('richtig');
     expect(bewerteWo(idx, g, 'g3', 'g3-unten')).toBe('falschesFach');
     expect(bewerteWo(idx, g, 'g3', 'g3-oben')).toBe('richtig');
+  });
+
+  it('gleichnamiges Gerät in einem ANDEREN Raum zählt auch – mit dem Fach dort', () => {
+    // Kupplungsschlüssel liegt in G3 (oben) und G1 (unten)
+    const ks = idx.geraet.get('ks-g3')!;
+    expect(bewerteWo(idx, ks, 'g1')).toBe('richtig');
+    expect(bewerteWo(idx, ks, 'g1', 'g1-unten')).toBe('richtig');
+    expect(bewerteWo(idx, ks, 'g1', 'g1-oben')).toBe('falschesFach');
+    expect(standortImRaum(idx, ks, 'g1')?.id).toBe('ks-g1');
+    expect(standortImRaum(idx, idx.geraet.get('hsr')!, 'g1')).toBeUndefined();
   });
 
   it('gleichnamiges Gerät in einem anderen Fach desselben Raums zählt auch', () => {

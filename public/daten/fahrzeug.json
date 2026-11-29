@@ -782,7 +782,7 @@
     {
       "id": "g5-oben",
       "raumId": "g5",
-      "name": "Oberes Fach",
+      "name": "Oberes Fach – B-Schläuche",
       "bereich": [
         [
           0.12,
@@ -805,7 +805,7 @@
     {
       "id": "g5-mitte",
       "raumId": "g5",
-      "name": "Mittleres Fach",
+      "name": "Mittleres Fach – C-Schlauchtragekörbe",
       "bereich": [
         [
           0.12,
@@ -828,7 +828,7 @@
     {
       "id": "g5-unten",
       "raumId": "g5",
-      "name": "Unteres Fach (hinter der Klappe)",
+      "name": "Unteres Fach (hinter der Klappe) – B-Schläuche",
       "bereich": [
         [
           0.1,
@@ -2220,6 +2220,50 @@
       ],
       "anzahl": 1,
       "fachId": "g3-unten-rechts"
+    },
+    {
+      "id": "druckschlauch-b-g5-oben",
+      "name": "Druckschlauch B",
+      "synonyme": [
+        "B-Schlauch",
+        "B-Druckschlauch"
+      ],
+      "anzahl": 5,
+      "fachId": "g5-oben"
+    },
+    {
+      "id": "c-schlauchtragekorb",
+      "name": "C-Schlauchtragekorb",
+      "synonyme": [
+        "Schlauchtragekorb",
+        "Tragekorb",
+        "Schlauchkorb",
+        "C-Schlauch",
+        "C-Druckschlauch"
+      ],
+      "anzahl": 5,
+      "fachId": "g5-mitte"
+    },
+    {
+      "id": "rauchvorhang-g5",
+      "name": "Rauchvorhang",
+      "synonyme": [
+        "Rauchschutzvorhang",
+        "Rauchschutz",
+        "rote Tasche"
+      ],
+      "anzahl": 1,
+      "fachId": "g5-mitte"
+    },
+    {
+      "id": "druckschlauch-b-g5-unten",
+      "name": "Druckschlauch B",
+      "synonyme": [
+        "B-Schlauch",
+        "B-Druckschlauch"
+      ],
+      "anzahl": 4,
+      "fachId": "g5-unten"
     }
   ]
 }
