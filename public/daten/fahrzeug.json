@@ -857,7 +857,7 @@
     {
       "id": "g2-2-4",
       "raumId": "g2",
-      "name": "G 2/4",
+      "name": "G 2/4 – unten links (hinter der Klappe)",
       "bereich": [
         [
           0.25,
@@ -880,7 +880,7 @@
     {
       "id": "g2-2-5",
       "raumId": "g2",
-      "name": "G 2/5",
+      "name": "G 2/5 – unten rechts (hinter der Klappe)",
       "bereich": [
         [
           0.57,
@@ -903,7 +903,7 @@
     {
       "id": "g2-2-6",
       "raumId": "g2",
-      "name": "G 2/6",
+      "name": "G 2/6 – ganz unten links (hinter der Klappe)",
       "bereich": [
         [
           0.25,
@@ -926,7 +926,7 @@
     {
       "id": "g2-2-7",
       "raumId": "g2",
-      "name": "G 2/7",
+      "name": "G 2/7 – ganz unten rechts (hinter der Klappe)",
       "bereich": [
         [
           0.57,
@@ -1970,6 +1970,28 @@
       ],
       "anzahl": 1,
       "fachId": "dr-links"
+    },
+    {
+      "id": "rauchvorhang",
+      "name": "Rauchvorhang",
+      "synonyme": [
+        "Rauchschutzvorhang",
+        "Rauchschutz",
+        "rote Tasche"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-2-4"
+    },
+    {
+      "id": "glasmanagement-set",
+      "name": "Glasmanagement-Set",
+      "synonyme": [
+        "Glasmanagement",
+        "Glas",
+        "Scheiben"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-2-6"
     }
   ]
 }
