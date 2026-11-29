@@ -642,12 +642,35 @@
       ]
     },
     {
+      "id": "g3-auszug-links",
+      "raumId": "g3",
+      "name": "Auszug unten – ganz links",
+      "bereich": [
+        [
+          0.01,
+          0.44
+        ],
+        [
+          0.1,
+          0.44
+        ],
+        [
+          0.1,
+          0.9
+        ],
+        [
+          0.01,
+          0.9
+        ]
+      ]
+    },
+    {
       "id": "g3-auszug",
       "raumId": "g3",
       "name": "Auszug unten (Atemschutz)",
       "bereich": [
         [
-          0.02,
+          0.1,
           0.44
         ],
         [
@@ -659,7 +682,7 @@
           0.9
         ],
         [
-          0.02,
+          0.1,
           0.9
         ]
       ]
@@ -690,18 +713,18 @@
     {
       "id": "g3-unten-rechts",
       "raumId": "g3",
-      "name": "Unten rechts – Strahlrohre",
+      "name": "Unten rechts – B-Schlauch",
       "bereich": [
         [
           0.7,
-          0.5
+          0.48
         ],
         [
-          0.97,
-          0.5
+          0.83,
+          0.48
         ],
         [
-          0.97,
+          0.83,
           0.9
         ],
         [
@@ -711,10 +734,50 @@
       ]
     },
     {
-      "id": "g3-unklar",
+      "id": "g3-hsr",
       "raumId": "g3",
-      "name": "Noch zuordnen: Drahtschere und Bügelsäge",
-      "bereich": []
+      "name": "Unten rechts – Strahlrohre",
+      "bereich": [
+        [
+          0.83,
+          0.48
+        ],
+        [
+          0.97,
+          0.48
+        ],
+        [
+          0.97,
+          0.71
+        ],
+        [
+          0.83,
+          0.71
+        ]
+      ]
+    },
+    {
+      "id": "g3-leinen",
+      "raumId": "g3",
+      "name": "Unten rechts – Leinen",
+      "bereich": [
+        [
+          0.83,
+          0.71
+        ],
+        [
+          0.97,
+          0.71
+        ],
+        [
+          0.97,
+          0.9
+        ],
+        [
+          0.83,
+          0.9
+        ]
+      ]
     },
     {
       "id": "g5-oben",
@@ -1660,7 +1723,7 @@
         "B-Druckschlauch",
         "B-20"
       ],
-      "anzahl": 3,
+      "anzahl": 2,
       "fachId": "g3-b-schlaeuche"
     },
     {
@@ -1681,20 +1744,12 @@
       "fachId": "g3-auszug"
     },
     {
-      "id": "feuerloescher",
+      "id": "kohlendioxidloescher",
       "name": "Feuerlöscher",
       "synonyme": [
-        "Löscher"
-      ],
-      "anzahl": 1,
-      "fachId": "g3-auszug"
-    },
-    {
-      "id": "kohlendioxidloescher",
-      "name": "Kohlendioxidlöscher",
-      "synonyme": [
+        "Löscher",
         "CO2-Löscher",
-        "Kohlendioxid"
+        "Kohlendioxidlöscher"
       ],
       "anzahl": 1,
       "fachId": "g3-mitte"
@@ -1718,7 +1773,7 @@
         "C-Strahlrohr"
       ],
       "anzahl": 3,
-      "fachId": "g3-unten-rechts"
+      "fachId": "g3-hsr"
     },
     {
       "id": "feuerwehrleine",
@@ -1728,13 +1783,7 @@
         "Fangleine"
       ],
       "anzahl": 2,
-      "fachId": "g3-unten-rechts"
-    },
-    {
-      "id": "drahtschere",
-      "name": "Drahtschere",
-      "anzahl": 1,
-      "fachId": "g3-unklar"
+      "fachId": "g3-leinen"
     },
     {
       "id": "buegelsaege",
@@ -1743,7 +1792,7 @@
         "Säge"
       ],
       "anzahl": 1,
-      "fachId": "g3-unklar"
+      "fachId": "g3-auszug-links"
     },
     {
       "id": "handscheinwerfer",
@@ -2160,6 +2209,17 @@
       ],
       "anzahl": 1,
       "fachId": "g1-1-5"
+    },
+    {
+      "id": "druckschlauch-b-20-m-unten",
+      "name": "Druckschlauch B 20 m",
+      "synonyme": [
+        "B-Schlauch",
+        "B-Druckschlauch",
+        "B-20"
+      ],
+      "anzahl": 1,
+      "fachId": "g3-unten-rechts"
     }
   ]
 }
