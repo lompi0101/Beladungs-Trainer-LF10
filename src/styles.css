@@ -706,12 +706,24 @@ a.zeile:active {
   stroke-width: 6;
   animation: pulsieren 1.6s ease-in-out infinite;
 }
+/* Quiz: Fächer verdeckt (undurchsichtig), damit man den Inhalt nicht auf dem Foto ablesen kann */
 .hs-grau .hs-linie {
-  fill: rgb(90 96 102 / 0.55);
+  fill: #6b7279;
   stroke: #e6e8ea;
 }
-.foto-klickbar .hs-grau:hover .hs-linie {
-  fill: rgb(90 96 102 / 0.35);
+.foto-klickbar .hs-grau:hover .hs-linie,
+.foto-klickbar .hs-grau:active .hs-linie {
+  fill: #868d94;
+}
+.hs-verdeckt-ziel .hs-linie {
+  fill: #6b7279;
+  stroke: #ffd60a;
+  stroke-width: 6;
+}
+.hs-label.hs-verdeckt-ziel {
+  background: #ffd60a;
+  color: #000;
+  font-size: 1.4rem;
 }
 .hs-blass .hs-linie {
   fill: rgb(0 0 0 / 0.25);

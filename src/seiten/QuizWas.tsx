@@ -123,7 +123,12 @@ export function QuizWas({ raumId }: { raumId?: string }) {
       <FotoMitHotspots
         foto={fotoUrl(raum.foto)}
         alt={`Geräteraum ${raum.kuerzel}, markiert: ${aufgabe.fach.name}`}
-        hotspots={faecherImRaum.map((x) => ({ id: x.id, bereich: x.bereich, klasse: x.id === aufgabe.fach.id ? 'hs-markiert' : 'hs-blass' }))}
+        hotspots={faecherImRaum.map((x) =>
+          ergebnis
+            ? { id: x.id, bereich: x.bereich, klasse: x.id === aufgabe.fach.id ? 'hs-markiert' : 'hs-blass' }
+            : // vor dem Prüfen alle Fächer verdecken – sonst sieht man die Lösung auf dem Foto
+              { id: x.id, bereich: x.bereich, klasse: x.id === aufgabe.fach.id ? 'hs-verdeckt-ziel' : 'hs-grau', label: x.id === aufgabe.fach.id ? '?' : undefined },
+        )}
       />
 
       {!ergebnis && (
