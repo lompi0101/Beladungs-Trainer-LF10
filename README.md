@@ -12,7 +12,7 @@ Lern-App für das Handy: Wo liegt welches Gerät auf unserem Fahrzeug?
 
 Kein Server, kein Login. Der Lernfortschritt bleibt **nur auf dem jeweiligen Handy**. Nach dem ersten Öffnen funktioniert die App **ohne Internet** und lässt sich wie eine normale App installieren („Zum Home-Bildschirm“).
 
-> **Hinweis:** Die mitgelieferte Beladung ist ein **fiktives Beispiel mit Platzhalterbildern**. Die echte Beladung und die Fotos pflegst du so, wie unten beschrieben.
+> **Stand:** Echte Fotos des Fahrzeugs (Kennzeichen unkenntlich gemacht). Die Beladung ist für G3, Heck und Dach aus den Beladungslisten übernommen, die übrigen Räume werden noch Fach für Fach ergänzt.
 
 ---
 
@@ -55,7 +55,7 @@ Weitere Befehle:
 | `npm run build` | Fotos komprimieren, Typen prüfen, fertige App nach `dist/` bauen |
 | `npm run preview` | Gebaute App lokal ansehen (inkl. Offline-Funktion) |
 | `npm run fotos` | Nur die Fotos aus `fotos-original/` komprimieren |
-| `npm run platzhalter` | ⚠ Beispieldaten und Platzhalterbilder neu erzeugen – **überschreibt `fahrzeug.json`** |
+| `npm run platzhalter -- --ueberschreiben` | ⚠ Beispieldaten und Platzhalterbilder erzeugen – **überschreibt `fahrzeug.json`** |
 
 ---
 

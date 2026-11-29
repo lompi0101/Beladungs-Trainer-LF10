@@ -14,6 +14,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
+if (!process.argv.includes('--ueberschreiben')) {
+  console.error('Dieses Skript überschreibt public/daten/fahrzeug.json mit BEISPIELDATEN.');
+  console.error('Wirklich? Dann so starten:  npm run platzhalter -- --ueberschreiben');
+  process.exit(1);
+}
+
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIG = join(wurzel, 'fotos-original');
 const ICONS = join(wurzel, 'public', 'icons');
