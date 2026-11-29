@@ -849,12 +849,35 @@
       ]
     },
     {
-      "id": "g2-oben",
+      "id": "g2-standrohr",
       "raumId": "g2",
-      "name": "Oben",
+      "name": "Oben links – Standrohr",
       "bereich": [
         [
-          0.1,
+          0.08,
+          0.06
+        ],
+        [
+          0.21,
+          0.06
+        ],
+        [
+          0.21,
+          0.3
+        ],
+        [
+          0.08,
+          0.3
+        ]
+      ]
+    },
+    {
+      "id": "g2-oben",
+      "raumId": "g2",
+      "name": "Oben – Hydraulischer Rettungssatz",
+      "bereich": [
+        [
+          0.21,
           0.08
         ],
         [
@@ -866,15 +889,23 @@
           0.48
         ],
         [
-          0.1,
+          0.08,
           0.48
+        ],
+        [
+          0.08,
+          0.3
+        ],
+        [
+          0.21,
+          0.3
         ]
       ]
     },
     {
       "id": "g2-rechts",
       "raumId": "g2",
-      "name": "Rechts",
+      "name": "Rechts oben – B-Schlauch",
       "bereich": [
         [
           0.7,
@@ -883,6 +914,29 @@
         [
           0.92,
           0.08
+        ],
+        [
+          0.92,
+          0.4
+        ],
+        [
+          0.7,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "g2-rechts-unten",
+      "raumId": "g2",
+      "name": "Rechts unten – Kanister",
+      "bereich": [
+        [
+          0.7,
+          0.4
+        ],
+        [
+          0.92,
+          0.4
         ],
         [
           0.92,
@@ -897,30 +951,53 @@
     {
       "id": "g2-links-unten",
       "raumId": "g2",
-      "name": "Links unten",
+      "name": "Links unten – Druckminderer",
       "bereich": [
         [
           0.08,
-          0.62
+          0.61
         ],
         [
           0.24,
-          0.62
+          0.61
         ],
         [
           0.24,
-          1
+          0.77
         ],
         [
           0.08,
-          1
+          0.77
+        ]
+      ]
+    },
+    {
+      "id": "g2-links-ganz-unten",
+      "raumId": "g2",
+      "name": "Links ganz unten",
+      "bereich": [
+        [
+          0.08,
+          0.77
+        ],
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.24,
+          1.0
+        ],
+        [
+          0.08,
+          1.0
         ]
       ]
     },
     {
       "id": "g2-2-2",
       "raumId": "g2",
-      "name": "G 2/1 – G 2/2",
+      "name": "G 2/1 – G 2/2 – Kiste Unterbaumaterial",
       "bereich": [
         [
           0.25,
@@ -989,7 +1066,7 @@
     {
       "id": "g2-2-5",
       "raumId": "g2",
-      "name": "G 2/5 – unten rechts (hinter der Klappe)",
+      "name": "G 2/5 – Kiste Elektrowerkzeug (hinter der Klappe)",
       "bereich": [
         [
           0.57,
@@ -2223,10 +2300,11 @@
     },
     {
       "id": "druckschlauch-b-g5-oben",
-      "name": "Druckschlauch B",
+      "name": "Druckschlauch B 20 m",
       "synonyme": [
         "B-Schlauch",
-        "B-Druckschlauch"
+        "B-Druckschlauch",
+        "B-20"
       ],
       "anzahl": 5,
       "fachId": "g5-oben"
@@ -2257,13 +2335,143 @@
     },
     {
       "id": "druckschlauch-b-g5-unten",
-      "name": "Druckschlauch B",
+      "name": "Druckschlauch B 20 m",
       "synonyme": [
         "B-Schlauch",
-        "B-Druckschlauch"
+        "B-Druckschlauch",
+        "B-20"
       ],
       "anzahl": 4,
       "fachId": "g5-unten"
+    },
+    {
+      "id": "standrohr",
+      "name": "Standrohr",
+      "synonyme": [
+        "Standrohr 2B",
+        "Hydrant"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-standrohr"
+    },
+    {
+      "id": "unterflurhydrantenschluessel",
+      "name": "Unterflurhydrantenschlüssel",
+      "synonyme": [
+        "UH-Schlüssel",
+        "Hydrantenschlüssel"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-standrohr"
+    },
+    {
+      "id": "rettungsschere",
+      "name": "Hydraulische Rettungsschere",
+      "synonyme": [
+        "Schere",
+        "Schneidgerät",
+        "Rettungssatz",
+        "Hydraulik"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "spreizer",
+      "name": "Hydraulischer Spreizer",
+      "synonyme": [
+        "Spreizer",
+        "Spreitzer",
+        "Rettungssatz",
+        "Hydraulik"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "hydraulikaggregat",
+      "name": "Hydraulikaggregat",
+      "synonyme": [
+        "Aggregat Rettungssatz",
+        "Pumpe Rettungssatz",
+        "Hydraulikpumpe"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "hydraulikschlaeuche",
+      "name": "Hydraulikschläuche (orange)",
+      "synonyme": [
+        "Hydraulikschlauch",
+        "orange Kabel",
+        "orangene Schläuche"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "rettungszylinder",
+      "name": "Rettungszylinder",
+      "synonyme": [
+        "Zylinder",
+        "Hydraulikzylinder"
+      ],
+      "anzahl": 2,
+      "fachId": "g2-oben"
+    },
+    {
+      "id": "druckschlauch-b-g2",
+      "name": "Druckschlauch B 20 m",
+      "synonyme": [
+        "B-Schlauch",
+        "B-Druckschlauch",
+        "B-20"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-rechts"
+    },
+    {
+      "id": "benzinkanister-g2",
+      "name": "Benzinkanister",
+      "synonyme": [
+        "Kraftstoffkanister",
+        "Kanister"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-rechts-unten"
+    },
+    {
+      "id": "druckminderer",
+      "name": "Druckminderer",
+      "synonyme": [
+        "Druckbegrenzungsventil"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-links-unten"
+    },
+    {
+      "id": "unterbaumaterial",
+      "name": "Unterbaumaterial (Holzklötze)",
+      "synonyme": [
+        "Holzklötze",
+        "Unterbau",
+        "Keile",
+        "Stapelholz"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-2-2"
+    },
+    {
+      "id": "elektrowerkzeug-set",
+      "name": "Elektrowerkzeug-Set",
+      "synonyme": [
+        "Elektrowerkzeug",
+        "Werkzeug Elektro",
+        "VDE-Werkzeug"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-2-5"
     }
   ]
 }
