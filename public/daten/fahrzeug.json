@@ -1273,7 +1273,7 @@
     {
       "id": "g6-oben",
       "raumId": "g6",
-      "name": "Oberes Fach",
+      "name": "Oberes Fach – Schaummittel",
       "bereich": [
         [
           0.15,
@@ -1296,7 +1296,7 @@
     {
       "id": "g6-mitte-links",
       "raumId": "g6",
-      "name": "Mitte links",
+      "name": "Mitte links – Leitkegel",
       "bereich": [
         [
           0.15,
@@ -1312,6 +1312,29 @@
         ],
         [
           0.15,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "g6-stuetzkruemmer",
+      "raumId": "g6",
+      "name": "Mitte – Stützkrümmer",
+      "bereich": [
+        [
+          0.48,
+          0.37
+        ],
+        [
+          0.58,
+          0.37
+        ],
+        [
+          0.58,
+          0.5
+        ],
+        [
+          0.48,
           0.5
         ]
       ]
@@ -1319,10 +1342,10 @@
     {
       "id": "g6-mitte-rechts",
       "raumId": "g6",
-      "name": "Mitte rechts",
+      "name": "Mitte rechts – Mittelschaumrohr",
       "bereich": [
         [
-          0.48,
+          0.58,
           0.37
         ],
         [
@@ -1334,7 +1357,7 @@
           0.5
         ],
         [
-          0.48,
+          0.58,
           0.5
         ]
       ]
@@ -1342,7 +1365,7 @@
     {
       "id": "g6-6-1",
       "raumId": "g6",
-      "name": "G 6/1 – Kiste",
+      "name": "G 6/1 – Kiste Grobreinigungsset",
       "bereich": [
         [
           0.15,
@@ -1354,18 +1377,18 @@
         ],
         [
           0.42,
-          0.74
+          0.66
         ],
         [
           0.15,
-          0.74
+          0.66
         ]
       ]
     },
     {
       "id": "g6-6-2",
       "raumId": "g6",
-      "name": "G 6/2",
+      "name": "G 6/2 – Auszug",
       "bereich": [
         [
           0.45,
@@ -1907,24 +1930,14 @@
     },
     {
       "id": "schaummittel-20-l",
-      "name": "Schaummittel 20 l",
+      "name": "Schaummittelkanister",
       "synonyme": [
-        "Schaummittelkanister",
-        "Kanister",
+        "Schaummittel",
+        "Kanister Schaummittel",
         "Sthamex"
       ],
       "anzahl": 2,
       "fachId": "g6-oben"
-    },
-    {
-      "id": "verteiler",
-      "name": "Verteiler",
-      "synonyme": [
-        "Verteiler B-CBC",
-        "Wasserverteiler"
-      ],
-      "anzahl": 1,
-      "fachId": "g6-unten"
     },
     {
       "id": "mehrzweckleine",
@@ -2497,6 +2510,142 @@
       ],
       "anzahl": 1,
       "fachId": "g4-4-1"
+    },
+    {
+      "id": "leitkegel",
+      "name": "Leitkegel",
+      "synonyme": [
+        "Pylonen",
+        "Verkehrsleitkegel",
+        "Hütchen",
+        "Kegel"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-mitte-links"
+    },
+    {
+      "id": "stuetzkruemmer",
+      "name": "Stützkrümmer",
+      "synonyme": [
+        "Krümmer",
+        "Stützkrümmer B"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-stuetzkruemmer"
+    },
+    {
+      "id": "mittelschaumrohr",
+      "name": "Mittelschaumrohr",
+      "synonyme": [
+        "Schaumrohr",
+        "M-Rohr",
+        "M4",
+        "Mittelschaum"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-mitte-rechts"
+    },
+    {
+      "id": "grobreinigungsset",
+      "name": "Grobreinigungsset",
+      "synonyme": [
+        "Grobreinigung",
+        "Reinigungsset",
+        "Dekon"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-6-1"
+    },
+    {
+      "id": "saugkorb-g6",
+      "name": "Saugkorb",
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "saugschutzkorb-g6",
+      "name": "Saugschutzkorb",
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "sammelstueck-g6",
+      "name": "Sammelstück",
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "verteiler-g6",
+      "name": "Verteiler",
+      "synonyme": [
+        "Verteiler B-CBC",
+        "Wasserverteiler"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "mehrzweckleine-g6",
+      "name": "Mehrzweckleine",
+      "synonyme": [
+        "Leine"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "kupplungsschluessel-g6",
+      "name": "Kupplungsschlüssel",
+      "synonyme": [
+        "Schlüssel ABC"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "systemtrenner",
+      "name": "Systemtrenner",
+      "synonyme": [
+        "Systemtrenner B",
+        "Rückflussverhinderer",
+        "Hydrantentrenner"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-6-2"
+    },
+    {
+      "id": "zumischer",
+      "name": "Zumischer",
+      "synonyme": [
+        "Zumischer Z2",
+        "Z-Zumischer",
+        "Schaumzumischer"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-unten"
+    },
+    {
+      "id": "schnellangriffsverteiler",
+      "name": "Schnellangriffsverteiler (mit B-Schlauch)",
+      "synonyme": [
+        "Schnellangriff",
+        "Verteiler mit Schlauch",
+        "Verteiler"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-unten"
+    },
+    {
+      "id": "c-schlauch-mit-strahlrohr",
+      "name": "C-Schlauch mit Strahlrohr",
+      "synonyme": [
+        "C-Schlauch",
+        "Strahlrohr",
+        "C-Druckschlauch",
+        "Schnellangriff"
+      ],
+      "anzahl": 1,
+      "fachId": "g6-unten"
     }
   ]
 }
