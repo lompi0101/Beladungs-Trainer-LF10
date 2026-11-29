@@ -1135,7 +1135,7 @@
     {
       "id": "g4-oben-links",
       "raumId": "g4",
-      "name": "Oben links",
+      "name": "Oben links – Klapptrage",
       "bereich": [
         [
           0.05,
@@ -1158,7 +1158,7 @@
     {
       "id": "g4-oben-rechts",
       "raumId": "g4",
-      "name": "Oben rechts",
+      "name": "Oben rechts – Stab-Fast",
       "bereich": [
         [
           0.65,
@@ -1181,7 +1181,7 @@
     {
       "id": "g4-4-1",
       "raumId": "g4",
-      "name": "G 4/1 – Kiste",
+      "name": "G 4/1 – Kiste Zubehör Nasssauger",
       "bereich": [
         [
           0.04,
@@ -1204,7 +1204,7 @@
     {
       "id": "g4-luefter",
       "raumId": "g4",
-      "name": "Unten links",
+      "name": "Unten links – Lüfter",
       "bereich": [
         [
           0.03,
@@ -1227,7 +1227,7 @@
     {
       "id": "g4-warnleuchten",
       "raumId": "g4",
-      "name": "Mitte (senkrecht)",
+      "name": "Mitte (senkrecht) – Warnleuchten",
       "bereich": [
         [
           0.46,
@@ -1250,7 +1250,7 @@
     {
       "id": "g4-sauger",
       "raumId": "g4",
-      "name": "Rechts",
+      "name": "Rechts – Nasssauger",
       "bereich": [
         [
           0.58,
@@ -1872,23 +1872,13 @@
       "fachId": "g3-auszug-links"
     },
     {
-      "id": "handscheinwerfer",
-      "name": "Handscheinwerfer",
-      "synonyme": [
-        "Handlampe",
-        "Lampe",
-        "Taschenlampe"
-      ],
-      "anzahl": 2,
-      "fachId": "g4-oben-rechts"
-    },
-    {
       "id": "luefter",
       "name": "Lüfter",
       "synonyme": [
         "Hochleistungslüfter",
         "Ventilator",
-        "Gebläse"
+        "Gebläse",
+        "Drucklüfter"
       ],
       "anzahl": 1,
       "fachId": "g4-luefter"
@@ -1900,15 +1890,16 @@
         "Blitzleuchte",
         "Warnlampe"
       ],
-      "anzahl": 2,
+      "anzahl": 4,
       "fachId": "g4-warnleuchten"
     },
     {
       "id": "wassersauger",
-      "name": "Wassersauger",
+      "name": "Nasssauger",
       "synonyme": [
-        "Nasssauger",
+        "Wassersauger",
         "Sauger",
+        "Nass-/Trockensauger",
         "Staubsauger"
       ],
       "anzahl": 1,
@@ -2472,6 +2463,40 @@
       ],
       "anzahl": 1,
       "fachId": "g2-2-5"
+    },
+    {
+      "id": "klapptrage",
+      "name": "Klapptrage (grau)",
+      "synonyme": [
+        "Trage",
+        "Falttrage",
+        "Krankentrage"
+      ],
+      "anzahl": 1,
+      "fachId": "g4-oben-links"
+    },
+    {
+      "id": "stab-fast",
+      "name": "Stab-Fast (Fahrzeugstabilisierung)",
+      "synonyme": [
+        "Stabfast",
+        "Stabilisierung",
+        "Abstützung",
+        "Verkehrsunfall"
+      ],
+      "anzahl": 1,
+      "fachId": "g4-oben-rechts"
+    },
+    {
+      "id": "zubehoer-nasssauger",
+      "name": "Zubehör Nasssauger",
+      "synonyme": [
+        "Sauger Zubehör",
+        "Saugrohr",
+        "Saugdüse"
+      ],
+      "anzahl": 1,
+      "fachId": "g4-4-1"
     }
   ]
 }
