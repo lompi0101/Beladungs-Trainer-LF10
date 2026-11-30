@@ -1087,7 +1087,7 @@
     {
       "id": "g2-2-7",
       "raumId": "g2",
-      "name": "G 2/7 – ganz unten rechts (hinter der Klappe)",
+      "name": "G 2/7 – Waldbrandrucksack (hinter der Klappe)",
       "bereich": [
         [
           0.57,
@@ -2618,6 +2618,18 @@
       ],
       "anzahl": 1,
       "fachId": "g2-links-ganz-unten"
+    },
+    {
+      "id": "waldbrandrucksack",
+      "name": "Waldbrandrucksack",
+      "synonyme": [
+        "Waldbrand",
+        "Löschrucksack",
+        "Rucksackspritze",
+        "Vegetationsbrand"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-2-7"
     }
   ]
 }
