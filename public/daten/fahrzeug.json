@@ -949,7 +949,7 @@
     {
       "id": "g2-links-ganz-unten",
       "raumId": "g2",
-      "name": "Links ganz unten",
+      "name": "Links ganz unten – AdBlue",
       "bereich": [
         [
           0.08,
@@ -2606,6 +2606,18 @@
       ],
       "anzahl": 1,
       "fachId": "gr-taschen"
+    },
+    {
+      "id": "adblue-kanister",
+      "name": "AdBlue-Kanister",
+      "synonyme": [
+        "AdBlue",
+        "Ad Blue",
+        "Harnstoff",
+        "Kanister weiß"
+      ],
+      "anzahl": 1,
+      "fachId": "g2-links-ganz-unten"
     }
   ]
 }
