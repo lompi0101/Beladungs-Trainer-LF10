@@ -2451,10 +2451,14 @@
     },
     {
       "id": "stuetzkruemmer",
-      "name": "Stützkrümmer",
+      "name": "Stützkrümmer mit B-Strahlrohr",
       "synonyme": [
+        "Stützkrümmer",
         "Krümmer",
-        "Stützkrümmer B"
+        "B-Rohr",
+        "B-Strahlrohr",
+        "BM-Strahlrohr",
+        "Strahlrohr"
       ],
       "anzahl": 1,
       "fachId": "g6-stuetzkruemmer"
