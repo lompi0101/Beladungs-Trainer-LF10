@@ -1545,12 +1545,6 @@
       ]
     },
     {
-      "id": "gr-unklar",
-      "raumId": "gr",
-      "name": "Noch zuordnen: weiterer Kupplungsschlüssel",
-      "bereich": []
-    },
-    {
       "id": "dl-scheinwerfer",
       "raumId": "dl",
       "name": "Halterung am Dachkasten",
@@ -1965,15 +1959,6 @@
       ],
       "anzahl": 1,
       "fachId": "gr-rechts"
-    },
-    {
-      "id": "kupplungsschluessel-einzeln",
-      "name": "Kupplungsschlüssel (einzeln)",
-      "synonyme": [
-        "Schlüssel ABC"
-      ],
-      "anzahl": 1,
-      "fachId": "gr-unklar"
     },
     {
       "id": "verlaengerung-fuer-scheinwerfer",
