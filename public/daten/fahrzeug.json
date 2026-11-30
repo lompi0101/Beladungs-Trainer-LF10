@@ -1662,7 +1662,7 @@
     {
       "id": "dr-links",
       "raumId": "dr",
-      "name": "Links neben der Leiter",
+      "name": "Links neben der Leiter – Einreißhaken",
       "bereich": [
         [
           0.2,
@@ -2070,16 +2070,6 @@
       "synonyme": [
         "Einreisshaken",
         "Haken"
-      ],
-      "anzahl": 1,
-      "fachId": "dr-links"
-    },
-    {
-      "id": "gestaenge-fuer-schornsteinfegerwerkzeug",
-      "name": "Gestänge für Schornsteinfegerwerkzeug",
-      "synonyme": [
-        "Schornsteinfeger",
-        "Kaminkehrer"
       ],
       "anzahl": 1,
       "fachId": "dr-links"
